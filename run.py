@@ -32,7 +32,7 @@ def read_features(path):
     with open_csv(path, "rt", encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         if not {"label", *FEATURES}.issubset(reader.fieldnames or ()):
-            raise ValueError(f"{path}: expected label and all 13 MVPlag feature columns")
+            raise ValueError(f"{path}: expected label and all MVPlag feature columns")
         rows = list(reader)
     labels = np.asarray([int(row["label"]) for row in rows])
     features = np.asarray([[float(row[name] or 0) for name in FEATURES] for row in rows])

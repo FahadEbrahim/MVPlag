@@ -11,7 +11,7 @@ python run.py --dataset IR-Plag --seconds 1
 
 The runner searches histogram gradient boosting and XGBoost with FLAML. It selects the cutoff and class weighting on inner validation data and scores the selected model on each of the five outer test folds. Omit `--dataset` to run all four variants. Omit `--seconds` for a 60-second search per fold and weighting profile. The setup targets Linux x86-64 and uses the CPU build of XGBoost.
 
-The included data starts at the classifier stage with 13 precomputed similarity features per pair.
+The included data starts at the classifier stage with precomputed similarity features for each pair.
 
 ## JPlag and Dolos baselines
 
